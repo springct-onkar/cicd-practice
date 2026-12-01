@@ -1,36 +1,52 @@
+
 pipeline {
     agent any
 
     stages {
 
-        stage('Start') {
+        stage('Checkout') {
             steps {
-                echo 'Starting CI/CD Pipeline'
-            }
-        }
-
-        stage('Git Check') {
-            steps {
-                sh 'git --version'
+                echo 'Source code checkout completed'
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Building application'
+                echo 'Creating build directory'
+                sh '''
+                    mkdir -p build
+                    echo "Hello from Jenkins CI/CD" > build/index.html
+                    ls -l build/
+                '''
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Testing application'
+                echo 'Running application tests'
+                sh '''
+                    test -f build/index.html
+                    grep -q "Hello from Jenkins" build/index.html
+                    echo "All tests passed"
+                '''
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'Deployment successful'
+                echo 'Deployment simulation successful'
             }
         }
     }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully'
+        }
+
+        failure {
+            echo 'Pipeline failed. Check Console Output.'
+        }
+    }
 }
+
