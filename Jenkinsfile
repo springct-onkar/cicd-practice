@@ -2,6 +2,9 @@
 pipeline {
     agent any
 
+environment {
+    PATH = "/home/onkarjaitalkar/.nvm/versions/node/v22.23.5/bin:${env.PATH}"
+}
     stages {
         stage('Checkout') {
             steps {
