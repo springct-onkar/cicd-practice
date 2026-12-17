@@ -1,0 +1,9 @@
+{
+  "name": "blue-green-practice",
+  "version": "1.0.0",
+  "description": "Jenkins Blue Green Deployment Practice",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  }
+}
